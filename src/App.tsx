@@ -2007,30 +2007,56 @@ const ApplicationFormModal = ({
 
             {/* 4. 희망 수업 일정 */}
             <div className="space-y-2.5">
-              <label className="block text-sm font-extrabold text-slate-800">
-                4. 희망 수업 일정 <span className="text-red-500">*</span>
-              </label>
-              <div className="grid sm:grid-cols-3 gap-2.5">
+              <div className="flex items-baseline justify-between">
+                <label id="schedule-group-label" className="block text-sm font-extrabold text-slate-800">
+                  4. 희망 수업 일정 <span className="text-red-500">*</span>
+                </label>
+                <span className="text-xs text-slate-400 font-semibold">1개 선택</span>
+              </div>
+              <div
+                role="radiogroup"
+                aria-labelledby="schedule-group-label"
+                className="grid sm:grid-cols-3 gap-3"
+              >
                 {scheduleOptions.map((opt) => {
                   const selected = schedule === opt;
                   return (
-                    <button
+                    <label
                       key={opt}
-                      type="button"
-                      onClick={() => setSchedule(opt)}
-                      className={`py-3.5 px-4 rounded-2xl text-sm font-bold border text-center transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                      className={`group relative py-3.5 px-4 rounded-2xl text-sm border transition-all duration-200 cursor-pointer flex items-center justify-center gap-2.5 select-none ${
                         selected
-                          ? 'bg-[#004D40] text-white border-[#004D40] shadow-md'
-                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-primary/40'
+                          ? 'bg-gradient-to-br from-[#004D40] to-[#00695C] text-white border-[#004D40] font-extrabold ring-4 ring-[#004D40]/15 shadow-lg shadow-[#004D40]/20 scale-[1.02]'
+                          : 'bg-slate-50/90 text-slate-600 border-slate-200 font-semibold hover:border-[#004D40]/40 hover:bg-emerald-50/40 hover:text-slate-800'
                       }`}
                     >
-                      <span className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
-                        selected ? 'border-white bg-white text-[#004D40]' : 'border-slate-300'
-                      }`}>
-                        {selected && <Check size={11} strokeWidth={3} />}
+                      <input
+                        type="radio"
+                        name="schedule"
+                        value={opt}
+                        checked={selected}
+                        onChange={() => setSchedule(opt)}
+                        className="sr-only"
+                      />
+                      <span
+                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-all duration-200 ${
+                          selected
+                            ? 'border-white bg-white shadow-sm'
+                            : 'border-slate-300 bg-white group-hover:border-[#004D40]/50'
+                        }`}
+                      >
+                        {selected ? (
+                          <motion.span
+                            initial={{ scale: 0 }}
+                            animate={{ scale: 1 }}
+                            transition={{ type: 'spring', stiffness: 500, damping: 28 }}
+                            className="w-2.5 h-2.5 rounded-full bg-[#004D40]"
+                          />
+                        ) : (
+                          <span className="w-2 h-2 rounded-full bg-transparent group-hover:bg-[#004D40]/15 transition-colors" />
+                        )}
                       </span>
-                      <span>{opt}</span>
-                    </button>
+                      <span className="break-keep">{opt}</span>
+                    </label>
                   );
                 })}
               </div>
