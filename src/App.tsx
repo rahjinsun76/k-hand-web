@@ -2376,7 +2376,8 @@ const Mission = ({ config, onEditImage, onEditText }: { config: any, onEditImage
                   "예술학석사 (단국대학교 문화예술대학원 예술치료)",
                   "국가공인자격 임상심리사 취득",
                   "단국대학교 전통복식 전공 대학원 수학(修學)",
-                  "한복학원 원장"
+                  "한복학원 원장",
+                  "아이랑TV 출연"
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-start gap-2.5">
                     <div className="w-1.5 h-1.5 rounded-full bg-[#FEE500] mt-2 shrink-0" />
